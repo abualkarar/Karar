@@ -730,3 +730,40 @@ Shannon Pro is Keygraph's all-in-one AppSec platform. For organizations that nee
 <p align="center">
   <b>Built by <a href="https://keygraph.io">Keygraph</a></b>
 </p>
+
+## 🛠️ Developer Experience & Automation
+
+To ensure code quality, streamline contributions, and automate development workflows, the `Karar` repository now includes the following:
+
+### Code Quality (ESLint & Prettier)
+
+We use [ESLint](https://eslint.org/) for static code analysis and [Prettier](https://prettier.io/) for code formatting. These tools help maintain a consistent code style and catch potential issues early in the development cycle.
+
+*   `.eslintrc.json`: Configures ESLint rules for TypeScript.
+*   `.prettierrc`: Defines Prettier formatting options.
+
+To run linting and formatting checks locally:
+
+```bash
+npm install # If not already installed
+npm run lint
+npx prettier --check "src/**/*.ts"
+```
+
+### Contribution Guidelines (Issue & PR Templates)
+
+To facilitate community contributions and bug reporting, we have added GitHub templates:
+
+*   `.github/ISSUE_TEMPLATE/bug_report.md`: For reporting bugs and issues.
+*   `.github/ISSUE_TEMPLATE/feature_request.md`: For suggesting new features or enhancements.
+*   `.github/PULL_REQUEST_TEMPLATE.md`: A template for pull requests to ensure all necessary information is provided.
+
+### CI/CD Automation (GitHub Actions)
+
+Automated workflows are configured using GitHub Actions to ensure code quality, security, and efficient releases.
+
+*   `.github/workflows/ci.yml`: Runs linting, formatting checks, builds the project, and executes tests on `push` and `pull_request` events.
+*   `.github/workflows/security.yml`: Performs dependency audits (`npm audit`) and CodeQL analysis weekly and on `push`/`pull_request` events to identify security vulnerabilities.
+*   `.github/workflows/release.yml`: Automates the creation of GitHub releases when a new tag (e.g., `v1.0.0`) is pushed.
+
+These automations help maintain a high standard of code quality and security, and streamline the development process.
